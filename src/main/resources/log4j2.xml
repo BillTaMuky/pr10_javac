@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="logDir">logs</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Консоль: лише попередження та помилки, без стек-трейсу -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="[%-5level] %c{1}: %msg%n" alwaysWriteExceptions="false"/>
+        </Console>
+
+        <!-- Файл: усе, що пропустили логери (DEBUG і вище), зі стек-трейсами -->
+        <File name="File" fileName="${logDir}/app.log" append="true">
+            <PatternLayout charset="UTF-8"
+                           pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %c{1} - %msg%n"/>
+        </File>
+    </Appenders>
+
+    <Loggers>
+        <!-- Для роботи з файлами рівень вищий: її DEBUG/TRACE відкидаються -->
+        <Logger name="org.example.FileService" level="INFO" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+
+        <!-- Решта програми: TRACE відкидається, DEBUG і вище проходять -->
+        <Root level="DEBUG">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
